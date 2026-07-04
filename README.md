@@ -1,44 +1,38 @@
-# Exact Certificate for a Finite Sidon Set Bound
+# Vector-Valued Smoothing for Finite Sidon Sets
 
-This repository contains the exact rational certificate for
+Code accompanying the paper **“Vector-Valued Smoothing for Finite Sidon Sets”**, proving
 
-$$
-F(N)\le N^{1/2}+0.94601N^{1/4}+O(1).
-$$
+\[
+F(N)\le N^{1/2}+0.9435\,N^{1/4}+O(1).
+\]
 
-## Requirements
+## Files
 
-Python 3.9 or later. No external packages are required.
+- `sidon_certificate_8kernel.py` — exact rational verification of the eight-kernel certificate.
+- `sidon_numerical_search.py` — exploratory \(R\)-scan at \(m=32\), \(L=4\).
 
-## Verification
+## Exact verification
 
-Run
+Requires Python 3 only.
 
 ```bash
-python3 sidon_certificate.py
+python3 sidon_certificate_8kernel.py
 ```
 
-The program verifies, using exact rational arithmetic:
+The script checks all 129 covering inequalities and verifies
 
-- both probability kernels;
-- all 129 covering inequalities;
-- the exact values of \(a\) and \(b\);
-- the inequality
+\[
+\sqrt{ab}=0.943492590713545\ldots<0.9435.
+\]
 
-$$
-ab<\left(\frac{94601}{100000}\right)^2.
-$$
+## Numerical scan
 
-Hence
+Requires NumPy and SciPy.
 
-$$
-\sqrt{ab}=0.9460052022107825\ldots<0.94601.
-$$
-
-## SHA-256
-
-```text
-51a67f6ac3444dfd15711c7e2710590ab348ed63a2c71732c4fa60c65dcba4e9
+```bash
+pip install numpy scipy
+python3 sidon_numerical_search.py
 ```
 
-The associated manuscript is titled *Vector-Valued Smoothing for Finite Sidon Sets*.
+This reproduces the stored floating-point values for \(R=1,\ldots,8\).  
+The numerical search is exploratory; the proof uses only the exact rational certificate.
